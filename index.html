@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Interactive Offer Intensive &mdash; Member Companion Guide | Kylie Kelly</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a1028;--purple:#a855f7;--purple-mid:#9333ea;--purple-soft:#c084fc;
+  --pink:#ec4899;--grad:linear-gradient(135deg,#a855f7,#c084fc,#ec4899);
+  --off-white:#f5f4f2;--white:#ffffff;--border:#ede9fe;
+  --text:#1a1028;--text-mid:#4b5563;--text-soft:#9ca3af;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#d8b4fe;border-radius:2px}
+.topbar{background:var(--navy);height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:2px solid transparent;position:relative}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad)}
+.topbar-left{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:#fff}
+.topbar-name{font-family:'Playfair Display',serif;font-weight:800;font-size:14px;color:#fff}
+.topbar-sub{font-size:10px;color:var(--purple-soft);letter-spacing:.1em;text-transform:uppercase}
+.topbar-progress{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.prog-label{font-size:11px;font-weight:600;color:var(--purple-soft)}
+.prog-bar{width:80px;height:5px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:var(--grad);border-radius:10px;transition:width .4s}
+.mobile-toggle{display:none;background:none;border:none;color:rgba(255,255,255,.7);font-size:20px;cursor:pointer;padding:4px;position:relative;z-index:1}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:260px;min-width:260px;background:var(--white);border-right:1px solid #f3f4f6;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;flex-shrink:0}
+.side-header{padding:14px 16px 12px;border-bottom:1px solid #f3f4f6}
+.side-header-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-soft);margin-bottom:2px}
+.side-header-sub{font-size:11px;color:var(--text-soft)}
+.side-list{padding:8px 8px 20px}
+.nav-item{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .15s;margin-bottom:1px}
+.nav-item:hover{background:#faf5ff}
+.nav-item.active{background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(236,72,153,.08))}
+.nav-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;transition:all .2s}
+.nav-num.done{background:var(--grad);color:#fff}
+.nav-num.act{background:#f3e8ff;color:var(--purple)}
+.nav-num.idle{background:#f9fafb;color:var(--text-soft)}
+.nav-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px}
+.nav-title{font-size:12px;line-height:1.35}
+.nav-steps{font-size:10px;color:var(--purple-soft);margin-top:2px}
+.main{flex:1;background:var(--off-white)}
+.main-inner{max-width:680px;padding:32px 36px 0}
+.lesson-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:6px}
+.lesson-title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(20px,3vw,28px);color:var(--navy);line-height:1.15;margin-bottom:10px}
+.lesson-divider{height:2px;background:var(--grad);border-radius:2px;opacity:.3;margin-bottom:16px}
+.lesson-intro{font-size:14.5px;line-height:1.8;color:var(--text-mid);font-style:italic;margin-bottom:24px}
+.sec-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;margin-top:22px;display:block}
+.check-row{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--white);border-radius:8px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:border-color .15s;user-select:none}
+.check-row:hover{border-color:#c4b5fd}
+.check-row.done{background:#faf5ff;border-color:#c4b5fd}
+.check-box{width:20px;height:20px;min-width:20px;border-radius:5px;border:2px solid #d8b4fe;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;flex-shrink:0}
+.check-box.done{background:var(--grad);border-color:transparent;box-shadow:0 2px 8px rgba(168,85,247,.3)}
+.check-text{font-size:13.5px;line-height:1.7;color:var(--text);transition:all .2s}
+.check-text.done{color:#7e22ce;text-decoration:line-through;opacity:.7}
+.tk-item{display:flex;gap:10px;padding:10px 14px;background:var(--white);border-radius:8px;border:1px solid #f3f4f6;margin-bottom:8px;font-size:13.5px;line-height:1.7;color:var(--text-mid)}
+.tk-dot{width:6px;height:6px;min-width:6px;border-radius:50%;background:var(--grad);margin-top:7px;flex-shrink:0}
+.ex-link{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--white);border-radius:8px;border:1px solid var(--border);margin-bottom:8px;text-decoration:none;transition:all .15s}
+.ex-link:hover{border-color:#c4b5fd;transform:translateX(2px)}
+.ex-name{font-size:13.5px;font-weight:500;color:var(--navy)}
+.ex-arrow{font-size:11px;color:var(--purple);font-weight:600}
+.faq-item{padding:12px 16px;background:var(--white);border-radius:8px;border:1px solid #f3f4f6;margin-bottom:8px}
+.faq-q{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px}
+.faq-a{font-size:13px;line-height:1.7;color:var(--text-mid)}
+.prompt-box{background:var(--navy);border-radius:12px;padding:20px 22px;border:1px solid rgba(168,85,247,.2);position:relative;overflow:hidden;margin-top:2px}
+.prompt-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.prompt-eyebrow{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(192,132,252,.6)}
+.prompt-copy-btn{font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;border:none;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(168,85,247,.3)}
+.prompt-text{font-size:12.5px;line-height:1.9;color:rgba(245,244,242,.65);white-space:pre-wrap}
+.next-lesson{margin-top:28px;padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:border-color .15s}
+.next-lesson:hover{border-color:#c4b5fd}
+.next-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-soft);margin-bottom:2px}
+.next-title{font-size:13px;font-weight:600;color:var(--navy)}
+.completion{margin-top:28px;padding:28px;background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.06));border:1px solid rgba(168,85,247,.2);border-radius:12px;text-align:center}
+.completion-emoji{font-size:28px;margin-bottom:10px}
+.completion-title{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:var(--navy);margin-bottom:8px}
+.completion-text{font-size:13.5px;color:var(--text-mid);line-height:1.7}
+.cta-section{margin-top:48px;background:var(--navy);padding:64px 36px 56px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse at 20% 50%,rgba(168,85,247,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,rgba(236,72,153,.1) 0%,transparent 50%);pointer-events:none}
+.cta-eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--purple-soft);margin-bottom:16px;position:relative;z-index:1}
+.cta-title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:6px;position:relative;z-index:1}
+.cta-title-accent{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-divider{width:48px;height:3px;background:var(--grad);border-radius:2px;margin:18px auto;position:relative;z-index:1}
+.cta-desc{font-size:15px;line-height:1.8;color:rgba(245,244,242,.6);max-width:520px;margin:0 auto 32px;position:relative;z-index:1}
+.cta-btn{display:inline-block;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:16px 40px;border-radius:50px;background:var(--grad);color:#fff;text-decoration:none;box-shadow:0 4px 24px rgba(168,85,247,.4);transition:all .2s;position:relative;z-index:1}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(168,85,247,.5)}
+.cta-sub{font-size:12px;color:rgba(245,244,242,.35);margin-top:14px;position:relative;z-index:1}
+.footer{background:var(--white);padding:32px 36px;text-align:center;border-top:1px solid #f3f4f6}
+.footer-name{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.footer-links{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.footer-links a{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--purple)}
+.footer-dot{font-size:11px;color:#e5e7eb}
+.footer-legal{font-size:11px;color:var(--text-soft);line-height:1.7;max-width:560px;margin:0 auto}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:150}
+.overlay.show{display:block}
+@media(max-width:768px){
+  .mobile-toggle{display:block}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;z-index:160;transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  .sidebar.open{transform:translateX(0)}
+  .main-inner{padding:20px 16px 0!important}
+  .cta-section{padding:48px 20px 40px}
+  .footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="mobile-toggle" onclick="toggleNav()">&#9776;</button>
+    <div class="topbar-logo">&#10022;</div>
+    <div>
+      <div class="topbar-name">The Interactive Offer Intensive</div>
+      <div class="topbar-sub">Member Companion Guide &middot; Kylie Kelly</div>
+    </div>
+  </div>
+  <div class="topbar-progress">
+    <div class="prog-label" id="progLabel">0%</div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeNav()"></div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <div class="side-header">
+      <div class="side-header-label">Course Lessons</div>
+      <div class="side-header-sub" id="stepsLabel">0 of 0 steps done</div>
+    </div>
+    <div class="side-list" id="navList"></div>
+  </div>
+  <div class="main">
+    <div class="main-inner" id="mainInner">
+      <div id="lessonContent"></div>
+      <div id="nextBtn"></div>
+      <div id="completionBlock" style="display:none" class="completion">
+        <div class="completion-emoji">&#127881;</div>
+        <div class="completion-title">You have finished The Interactive Offer Intensive!</div>
+        <div class="completion-text">Share your finished artifact inside Email Marketing Skool &mdash; Kylie reads every post and would love to celebrate your win with you.</div>
+      </div>
+    </div>
+    <div class="cta-section">
+      <div class="cta-eyebrow">ready for more?</div>
+      <div class="cta-title">More great tools &amp; trainings<br>are <span class="cta-title-accent">waiting for you inside.</span></div>
+      <div class="cta-divider"></div>
+      <div class="cta-desc">Join Email Marketing Skool &mdash; the community where women share what is actually working in their inboxes, collaborate to grow their lists, and build their businesses without social media.</div>
+      <a href="https://www.skool.com/email-marketing-skool/about" target="_blank" class="cta-btn">Join the Community &rarr;</a>
+      <div class="cta-sub">The Interactive Offer Intensive is powered by the Email Marketing Skool community.</div>
+    </div>
+    <div class="footer">
+      <div class="footer-name">Kylie Kelly</div>
+      <div class="footer-links">
+        <a href="https://kyliekelly.com" target="_blank">kyliekelly.com</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://kyliekelly.com/privacy" target="_blank">Privacy Policy &amp; Terms</a>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 Kylie Kelly &middot; ABN 76 205 832 387 &middot; All rights reserved.<br>
+        This resource is for members of Email Marketing Skool. Educational use only, not financial or legal advice. By using this guide you agree to Kylie Kelly's Terms &amp; Conditions.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var lessons = [
+  {
+    id: 0,
+    tag: "Start Here",
+    title: "Welcome to The Interactive Offer Intensive",
+    intro: "Before you dive in, here is what you need to know to get the most out of this training.",
+    checklist: [
+      "Create your Claude account at claude.ai (free plan works to start)",
+      "Browse the artifact template library inside Email Marketing Skool",
+      "Decide if you will upgrade to Claude Pro (recommended if building multiple artifacts)",
+      "Bookmark this guide to follow along while you watch"
+    ],
+    takeaways: [
+      "Work through lessons in order - each one builds on the last",
+      "You will use two tools: ChatGPT for planning, Claude for building",
+      "Your audience does not need a Claude account to use your finished artifact",
+      "Goal: have at least one finished artifact ready to share by the end"
+    ],
+    prompt: null,
+    examples: null,
+    faq: null
+  },
+  {
+    id: 1,
+    tag: "Lesson 1",
+    title: "Why Mini Offers Win",
+    intro: "Nothing can out-optimise a weak offer. Before you build anything, your offer needs to pass the ten-second test.",
+    checklist: [
+      "Write down one specific quick win your audience is desperate for right now",
+      "Apply the ten-second test: would a complete stranger say yes immediately?",
+      "Decide: free lead magnet, paid mini offer, or both?"
+    ],
+    takeaways: [
+      "A strong offer gives one fast, tangible win - not a comprehensive guide",
+      "Interactive tools feel more valuable than static PDFs because people use them",
+      "The same artifact can be a freebie, a paid offer, a collab asset, or an ad hook",
+      "Focus on transformation, not information - what will they be able to do after?"
+    ],
+    prompt: "Help me create a compelling mini offer for my email list. My audience is [describe your audience] and they really struggle with [specific pain point]. I want to give them one fast, tangible win. Help me come up with a strong concept, a clear title, and a one-sentence promise that would make a cold audience say yes immediately.",
+    examples: null,
+    faq: null
+  },
+  {
+    id: 2,
+    tag: "Lesson 2",
+    title: "What Claude Artifacts Are",
+    intro: "Claude artifacts are interactive browser-based experiences - not documents, not downloads. Here is what makes them different.",
+    checklist: [
+      "Click through each example artifact as a first-time visitor",
+      "Notice where the interaction adds value a PDF could not",
+      "Write down one lead magnet idea that could become an artifact"
+    ],
+    takeaways: [
+      "Artifacts run in the browser - no download or Claude account needed for your audience",
+      "They can include buttons, tabs, quizzes, calculators, checklists, trackers, and more",
+      "Available on all Claude plans including free, shareable via public link",
+      "The interactive format naturally increases perceived value - it feels like a tool"
+    ],
+    examples: [
+      { name: "Subject Line Studio", url: "https://claude.ai/public/artifacts/af85b277-bb09-4dab-af44-0a57dfebbe18" },
+      { name: "Launch Calculator", url: "https://the-kyliekelly.github.io/launch-calculator/" },
+      { name: "Lead Magnet Launch Map", url: "https://the-kyliekelly.github.io/lead-magnet-launch-map" },
+      { name: "Affirmation Card Pull", url: "https://claude.ai/public/artifacts/4e699585-778e-442c-b30a-ed0207629063" },
+      { name: "Visibility Tracker", url: "https://the-kyliekelly.github.io/visibility-planner/" }
+    ],
+    prompt: "I want to create a Claude artifact as a lead magnet to grow my email list. My audience is [describe your audience] and I want to help them with [topic or outcome]. What kind of artifact would work best - quiz, checklist, planner, calculator, mini course, or something else? Give me three specific ideas with a title and one-sentence description each.",
+    faq: null
+  },
+  {
+    id: 3,
+    tag: "Lesson 3",
+    title: "How to Open, Share and Customise Artifacts",
+    intro: "No code required. If you can send an email, you can customise and share an artifact.",
+    checklist: [
+      "Find a template in the Email Marketing Skool library that fits your idea",
+      "Open it in Claude and customise the copy and brand colours",
+      "Share it using the share icon - copy the public link",
+      "Open the link in a private browser window to see what your audience sees"
+    ],
+    takeaways: [
+      "Tell Claude what to change in plain English - be specific for best results",
+      "The share icon (top right of the artifact panel) gives you a public link",
+      "Sharing from Claude shows a Customize button - fine for freebies, not for paid content",
+      "Download as HTML to host on your own URL (covered in Lesson 6)"
+    ],
+    prompt: null,
+    examples: null,
+    faq: null
+  },
+  {
+    id: 4,
+    tag: "Lesson 4",
+    title: "How to Save Your Claude Tokens",
+    intro: "Claude re-reads your entire conversation every time you send a message. Work smarter and your tokens go much further.",
+    checklist: [
+      "Do all brainstorming and research in ChatGPT before opening Claude",
+      "Bring a polished, structured brief into Claude - do not think out loud inside it",
+      "For final tweaks, start a new chat and upload your HTML rather than continuing a long one"
+    ],
+    takeaways: [
+      "Longer conversations use exponentially more tokens - keep chats focused and short",
+      "The two-tool workflow: research in ChatGPT, build in Claude",
+      "Download your HTML and re-upload to a fresh chat for the refinement stage",
+      "Treat Claude like a specialist: brief it well, give it everything upfront"
+    ],
+    prompt: null,
+    examples: null,
+    faq: null
+  },
+  {
+    id: 5,
+    tag: "Lesson 5",
+    title: "Building Your Own Artifacts",
+    intro: "The fastest way to go from idea to finished artifact: talk it out, structure it, then build it.",
+    checklist: [
+      "Record a 5-minute Loom talking through your artifact idea",
+      "Paste the transcript into ChatGPT and ask it to turn it into a structured brief",
+      "Fact-check all content before sharing with your audience",
+      "Bring the completed brief into Claude and ask it to build in one go"
+    ],
+    takeaways: [
+      "Start with research and planning in ChatGPT - not in Claude",
+      "Existing content (transcripts, workshops, past trainings) is your best starting point",
+      "Bring a complete brief to Claude and ask it to build in one message",
+      "Every artifact you build can become a lead magnet, a paid product, or a client tool"
+    ],
+    prompt: "I want to build a brand new Claude artifact from scratch to use as a lead magnet. Here is my structured brief: [paste your ChatGPT-generated brief]. Build me a clean, branded, interactive artifact that gives my audience a fast win and makes them excited to join my list. Use clear language, a logical flow, and keep it practical and easy to use.",
+    examples: null,
+    faq: null
+  },
+  {
+    id: 6,
+    tag: "Lesson 6",
+    title: "Hosting Your Artifact Outside Claude",
+    intro: "Sharing from Claude is fine for freebies. For paid content or anything branded, host it on your own URL.",
+    checklist: [
+      "Decide: static.app (simple drag-and-drop) or GitHub Pages (more control)?",
+      "Download your artifact as HTML from the artifact panel in Claude",
+      "Upload to your chosen host and copy your live URL",
+      "Test on desktop and mobile before sharing anywhere"
+    ],
+    takeaways: [
+      "Artifacts shared from Claude show a Customize button - anyone can edit your work",
+      "Hosting on your own URL removes this and makes delivery look professional",
+      "static.app: drag, drop, done - free tier available, no code required",
+      "You can update anytime by downloading new HTML from Claude and re-uploading"
+    ],
+    prompt: null,
+    examples: null,
+    faq: null
+  },
+  {
+    id: 7,
+    tag: "Lesson 7",
+    title: "Free or Paid: Share Your Artifact",
+    intro: "The same artifact can be a free lead magnet or a paid mini offer. The positioning and delivery path is what changes.",
+    checklist: [
+      "Decide: free lead magnet or paid mini offer?",
+      "If free: set up your comment-to-DM keyword and opt-in delivery flow",
+      "If paid: create a Stripe Payment Link and write your sales description",
+      "Write your delivery message - what someone receives after signing up or paying"
+    ],
+    takeaways: [
+      "Comment-to-DM workflows automate delivery and create visible social proof",
+      "Paid mini offers with a low price point attract genuine buyers",
+      "Stripe Payment Links work without a store or website",
+      "Be specific in your sales description: one person, one result, one clear promise"
+    ],
+    prompt: "Help me share this artifact to grow my email list. I want to offer it as [FREE lead magnet or PAID mini offer].\n\nIf free: write a headline, short description, comment-to-DM caption, and opt-in delivery message.\n\nIf paid: write a product name, sales description, who it is for, what result it gives, and a post-purchase delivery message.",
+    examples: null,
+    faq: null
+  },
+  {
+    id: 8,
+    tag: "Lesson 8",
+    title: "What To Do When Claude Goes Wrong",
+    intro: "Claude is powerful but not perfect. Here is your troubleshooting guide for the most common issues.",
+    checklist: [
+      "Create an Artifact Backups folder and save your HTML after every meaningful edit",
+      "If something breaks: download HTML, start a fresh Claude chat, re-upload and fix there",
+      "Post stubborn issues in the Email Marketing Skool community - someone has solved it before"
+    ],
+    takeaways: [
+      "Most issues are caused by long conversations - starting a fresh chat fixes 90% of problems",
+      "Be specific with styling instructions: not more minimal but exact colours, fonts, spacing",
+      "If Claude keeps hallucinating content, provide the exact text yourself instead of asking it to write",
+      "Always have a backup - download your HTML regularly so you can roll back if needed"
+    ],
+    faq: [
+      { q: "The layout looks broken", a: "Start a new chat, upload your last working HTML, and ask Claude to fix the specific issue without changing the design." },
+      { q: "Styling will not update properly", a: "Be more specific - instead of make it minimal, say remove box shadows, set background to white, use Inter font." },
+      { q: "Claude keeps changing things I did not ask it to change", a: "Start a new chat with just the HTML and a single, precise instruction." },
+      { q: "Claude is making content up", a: "Provide the exact text you want rather than asking Claude to generate it." }
+    ],
+    prompt: "My Claude artifact is not doing what I want. Here is the current HTML: [paste your HTML]. The issue is: [describe the problem clearly]. Please fix this specific issue without changing anything else about the design or content. If there are any other errors in the code, fix those too.",
+    examples: null
+  },
+  {
+    id: 9,
+    tag: "Bonus",
+    title: "Using Artifacts With Clients",
+    bonus: true,
+    intro: "For coaches, mastermind hosts, and group program leaders - here is how artifacts elevate your client experience.",
+    checklist: [
+      "Choose one moment in your client journey where an artifact would add real value",
+      "Decide: live session tool, between-session homework, or classroom resource?",
+      "Write a 2 to 3 sentence intro telling clients how to use it and what to bring to the next session"
+    ],
+    takeaways: [
+      "Interactive homework gets done - static worksheets sit in downloads folders",
+      "Live session artifacts make the conversation feel more intentional and structured",
+      "Keep client-facing artifacts focused on one clear outcome",
+      "Ask Claude to rewrite copy in a warm, coaching tone - not a worksheet tone"
+    ],
+    prompt: "Help me turn this artifact into a client-facing tool for my coaching business. Rewrite the language so it sounds warm, direct, and supportive - like a coach talking to a client they believe in. Add a short intro explaining how to use it. Make it feel like a guided experience focused on one clear outcome, not a worksheet to fill in.",
+    examples: null,
+    faq: null
+  }
+];
+
+var active = 0;
+var checked = {};
+var totalChecks = 0;
+for (var i = 0; i < lessons.length; i++) {
+  if (lessons[i].checklist) totalChecks += lessons[i].checklist.length;
+}
+
+function getCheckedCount() {
+  var c = 0;
+  for (var k in checked) { if (checked[k]) c++; }
+  return c;
+}
+
+function getLessonCheckedCount(lid) {
+  var l = lessons[lid];
+  if (!l.checklist) return 0;
+  var c = 0;
+  for (var i = 0; i < l.checklist.length; i++) {
+    if (checked[lid + '-' + i]) c++;
+  }
+  return c;
+}
+
+function isLessonDone(lid) {
+  var l = lessons[lid];
+  return l.checklist && l.checklist.length > 0 && getLessonCheckedCount(lid) === l.checklist.length;
+}
+
+function updateProgress() {
+  var c = getCheckedCount();
+  var pct = Math.round((c / totalChecks) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = pct + '%';
+  document.getElementById('stepsLabel').textContent = c + ' of ' + totalChecks + ' steps done';
+}
+
+function renderNav() {
+  var html = '';
+  for (var i = 0; i < lessons.length; i++) {
+    var l = lessons[i];
+    var done = isLessonDone(l.id);
+    var isAct = l.id === active;
+    var nc = done ? 'done' : isAct ? 'act' : 'idle';
+    var tc = isAct ? 'var(--purple)' : 'var(--text-soft)';
+    var tw = isAct ? '600' : '400';
+    var tclr = isAct ? 'var(--navy)' : '#4b5563';
+    var steps = l.checklist ? '<div class="nav-steps">' + getLessonCheckedCount(l.id) + '/' + l.checklist.length + ' steps</div>' : '';
+    html += '<div class="nav-item' + (isAct ? ' active' : '') + '" onclick="setLesson(' + l.id + ')">';
+    html += '<div class="nav-num ' + nc + '">' + (done ? '&#10003;' : l.id) + '</div>';
+    html += '<div>';
+    html += '<div class="nav-tag" style="color:' + tc + '">' + l.tag + '</div>';
+    html += '<div class="nav-title" style="font-weight:' + tw + ';color:' + tclr + '">' + l.title + '</div>';
+    html += steps;
+    html += '</div></div>';
+  }
+  document.getElementById('navList').innerHTML = html;
+}
+
+function renderLesson() {
+  var l = lessons[active];
+  var html = '';
+  html += '<div class="lesson-eyebrow">' + l.tag + (l.bonus ? ' &middot; Bonus' : '') + '</div>';
+  html += '<div class="lesson-title">' + l.title + '</div>';
+  html += '<div class="lesson-divider"></div>';
+  html += '<div class="lesson-intro">' + l.intro + '</div>';
+
+  if (l.checklist) {
+    html += '<span class="sec-label" style="color:var(--purple)">&#10003; Action Steps</span>';
+    for (var i = 0; i < l.checklist.length; i++) {
+      var k = l.id + '-' + i;
+      var done = !!checked[k];
+      html += '<div class="check-row' + (done ? ' done' : '') + '" onclick="toggleCheck(' + l.id + ',' + i + ')">';
+      html += '<div class="check-box' + (done ? ' done' : '') + '">';
+      if (done) html += '<svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      html += '</div>';
+      html += '<div class="check-text' + (done ? ' done' : '') + '">' + l.checklist[i] + '</div>';
+      html += '</div>';
+    }
+  }
+
+  if (l.examples) {
+    html += '<span class="sec-label" style="color:#059669">&#128279; Artifact Examples</span>';
+    for (var j = 0; j < l.examples.length; j++) {
+      var e = l.examples[j];
+      html += '<a href="' + e.url + '" target="_blank" rel="noopener noreferrer" class="ex-link">';
+      html += '<span class="ex-name">' + e.name + '</span>';
+      html += '<span class="ex-arrow">Open &rarr;</span>';
+      html += '</a>';
+    }
+  }
+
+  if (l.takeaways) {
+    html += '<span class="sec-label" style="color:#6b7280">&#128161; Key Takeaways</span>';
+    for (var t = 0; t < l.takeaways.length; t++) {
+      html += '<div class="tk-item"><div class="tk-dot"></div><span>' + l.takeaways[t] + '</span></div>';
+    }
+  }
+
+  if (l.faq) {
+    html += '<span class="sec-label" style="color:#dc2626">&#128295; Troubleshooting</span>';
+    for (var f = 0; f < l.faq.length; f++) {
+      html += '<div class="faq-item">';
+      html += '<div class="faq-q">"' + l.faq[f].q + '"</div>';
+      html += '<div class="faq-a">' + l.faq[f].a + '</div>';
+      html += '</div>';
+    }
+  }
+
+  if (l.prompt) {
+    html += '<span class="sec-label" style="color:#0ea5e9">&#128203; Copy-Paste Claude Prompt</span>';
+    html += '<div class="prompt-box">';
+    html += '<div class="prompt-hdr">';
+    html += '<span class="prompt-eyebrow">Paste into Claude or ChatGPT</span>';
+    html += '<button class="prompt-copy-btn" id="copyBtn' + l.id + '" onclick="copyPrompt(' + l.id + ')">Copy Prompt</button>';
+    html += '</div>';
+    html += '<div class="prompt-text" id="promptText' + l.id + '">' + l.prompt + '</div>';
+    html += '</div>';
+  }
+
+  document.getElementById('lessonContent').innerHTML = html;
+
+  var nb = document.getElementById('nextBtn');
+  var cb = document.getElementById('completionBlock');
+  if (active < lessons.length - 1) {
+    var next = lessons[active + 1];
+    nb.innerHTML = '<div class="next-lesson" onclick="setLesson(' + next.id + ')">' +
+      '<div><div class="next-label">Next Lesson</div>' +
+      '<div class="next-title">' + next.tag + ': ' + next.title + ' &rarr;</div></div></div>';
+    cb.style.display = 'none';
+  } else {
+    nb.innerHTML = '';
+    cb.style.display = 'block';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLesson(id) {
+  active = id;
+  renderNav();
+  renderLesson();
+  closeNav();
+}
+
+function toggleCheck(lid, i) {
+  var k = lid + '-' + i;
+  checked[k] = !checked[k];
+  updateProgress();
+  renderNav();
+  renderLesson();
+}
+
+function copyPrompt(lid) {
+  var l = lessons[lid];
+  if (!l.prompt) return;
+  var ta = document.createElement('textarea');
+  ta.value = l.prompt;
+  ta.style.cssText = 'position:fixed;left:-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  var btn = document.getElementById('copyBtn' + lid);
+  if (btn) { btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = 'Copy Prompt'; }, 2000); }
+}
+
+function toggleNav() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeNav() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+renderNav();
+renderLesson();
+updateProgress();
+</script>
+</body>
+</html>
